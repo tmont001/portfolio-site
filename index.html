@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas Montanaro — Software Engineer</title>
+<meta name="description" content="Full-stack engineer building production web apps with Next.js, Supabase, and TypeScript. Career-changer from education.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0c0f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' fill='%237dd3a8' text-anchor='middle'%3ETM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thomas Montanaro — Software Engineer">
+<meta property="og:description" content="Full-stack engineer building production web apps with Next.js, Supabase, and TypeScript. Career-changer from education.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Thomas Montanaro — Software Engineer">
+<meta name="twitter:description" content="Full-stack engineer building production web apps with Next.js, Supabase, and TypeScript.">
+<meta name="theme-color" content="#0b0c0f">
+<style>
+  :root{
+    --bg:#0b0c0f;
+    --bg-elevated:#131519;
+    --border:#22252b;
+    --text:#e7e8ea;
+    --text-dim:#9a9ea6;
+    --text-faint:#7c8089;
+    --accent:#7dd3a8;
+    --accent-dim:#4f9c78;
+    --mono: 'SF Mono', 'Fira Code', Consolas, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* Nav */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,12,15,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;}
+  nav .brand{font-weight:600;font-size:15px;letter-spacing:-0.01em;}
+  nav .links{display:flex;gap:24px;font-size:14px;color:var(--text-dim);}
+  nav .links a{text-decoration:none;transition:color .15s;padding:10px 2px;display:inline-block;}
+  nav .links a:hover{color:var(--text);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  /* Hero */
+  header.hero{padding:80px 0 56px;border-bottom:1px solid var(--border);}
+  header.hero .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;
+  }
+  header.hero h1{font-size:38px;font-weight:700;letter-spacing:-0.02em;margin-bottom:16px;}
+  header.hero p.bio{font-size:16px;color:var(--text-dim);max-width:640px;margin-bottom:12px;}
+  header.hero p.bio strong{color:var(--text);font-weight:600;}
+  header.hero .contact{margin-top:20px;display:flex;gap:16px;font-size:14px;flex-wrap:wrap;}
+  header.hero .contact a{
+    color:var(--text-dim);text-decoration:none;border-bottom:1px solid var(--border);
+    padding-bottom:1px;transition:.15s;
+  }
+  header.hero .contact a:hover{color:var(--accent);border-color:var(--accent-dim);}
+
+  /* Stack */
+  section.stack{padding:40px 0;border-bottom:1px solid var(--border);}
+  section.stack h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);margin-bottom:16px;font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:var(--mono);font-size:13px;color:var(--text-dim);
+    background:var(--bg-elevated);border:1px solid var(--border);
+    padding:5px 11px;border-radius:6px;
+  }
+
+  /* Projects */
+  section.projects{padding:56px 0;}
+  section.projects > h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);margin-bottom:28px;font-weight:600;}
+  .project{
+    padding:32px 0;border-bottom:1px solid var(--border);
+  }
+  .project:last-child{border-bottom:none;}
+  .project-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:6px;}
+  .project-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;}
+  .project-links{display:flex;gap:14px;font-size:13px;font-family:var(--mono);}
+  .project-links a{
+    color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+    padding:8px 2px;
+  }
+  .project-links a:hover{text-decoration:underline;}
+  .project-meta{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-bottom:16px;}
+  .project-problem{color:var(--text-dim);font-size:14px;margin-bottom:6px;}
+  .project-problem strong{color:var(--text);font-weight:600;}
+  .project-built{color:var(--text-dim);font-size:14px;margin-bottom:14px;}
+  .project-built strong{color:var(--text);font-weight:600;}
+  .project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .project-stack span{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    background:var(--bg-elevated);border:1px solid var(--border);
+    padding:3px 9px;border-radius:5px;
+  }
+  .highlights{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .highlights li{
+    font-size:14px;color:var(--text-dim);padding-left:18px;position:relative;
+  }
+  .highlights li::before{
+    content:"▸";position:absolute;left:0;color:var(--accent);
+  }
+  .highlights li strong{color:var(--text);font-weight:600;}
+  .status{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    padding:2px 8px;border-radius:4px;margin-left:10px;
+    background:rgba(125,211,168,0.1);color:var(--accent);border:1px solid rgba(125,211,168,0.25);
+  }
+  .status.wip{background:rgba(230,180,90,0.1);color:#e6b45a;border-color:rgba(230,180,90,0.25);}
+
+  footer{padding:48px 0 64px;border-top:1px solid var(--border);}
+  footer p{font-size:13px;color:var(--text-faint);}
+  footer a{color:var(--text-dim);text-decoration:none;}
+  footer a:hover{color:var(--accent);}
+
+  @media (max-width:600px){
+    header.hero{padding:56px 0 40px;}
+    header.hero h1{font-size:30px;}
+    nav .links{gap:14px;font-size:13px;}
+    .project-title{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Thomas Montanaro</div>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="mailto:thomasjmontanaro@gmail.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Software Engineer</div>
+    <h1>I build full-stack web apps end to end — schema to deploy.</h1>
+    <p class="bio">
+      I'm a self-taught full-stack engineer working primarily in <strong>Next.js, React, TypeScript, and Supabase/Postgres</strong>.
+      Most of what's below started as a real problem for a real group of people — a tennis club that needed a booking system,
+      a coach who needed a way to run a ladder league, a language program that needed an enrollment funnel — and I built,
+      shipped, and iterated on the whole thing myself: database schema, auth, RLS policies, UI, and deployment.
+    </p>
+    <p class="bio">
+      I came to engineering after several years working in education, most recently coaching and teaching. That background
+      is part of why these particular projects exist — I built tools for problems I'd actually run into — and it shows up now
+      in how I approach the work: I write for the person who has to read this next, I test edge cases before someone else finds
+      them, and I'd rather ship something narrow and correct than something broad and half-working.
+    </p>
+    <div class="contact">
+      <a href="mailto:thomasjmontanaro@gmail.com">thomasjmontanaro@gmail.com</a>
+      <a href="https://github.com/tmont001" target="_blank" rel="noopener">github.com/tmont001</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="stack" id="stack">
+  <div class="wrap">
+    <h2>Tech Stack</h2>
+    <div class="chips">
+      <span class="chip">TypeScript</span>
+      <span class="chip">React</span>
+      <span class="chip">Next.js</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Supabase</span>
+      <span class="chip">Row-Level Security</span>
+      <span class="chip">Vite</span>
+      <span class="chip">Tailwind CSS</span>
+      <span class="chip">Framer Motion</span>
+      <span class="chip">Zod</span>
+      <span class="chip">Twilio</span>
+      <span class="chip">Resend</span>
+      <span class="chip">Vercel</span>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <!-- Court Time -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Court Time <span class="status">Live · Pilot-ready</span></div>
+        <div class="project-links">
+          <a href="https://court-time.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/tmont001/court-time" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">Next.js · TypeScript · Supabase (Postgres/Auth/RLS) · Twilio · Resend · 103 commits</div>
+      <p class="project-problem"><strong>Problem:</strong> Tennis clubs run court bookings, events, and waitlists through group texts and spreadsheets — no shared calendar, no automatic conflict checks, no audit trail when something changes.</p>
+      <p class="project-built"><strong>What I built:</strong> A multi-tenant booking platform where a club's members, pros, and admins share a live court calendar, book and cancel reservations, join events with automatic waitlist promotion, and get SMS/email notifications — all scoped so one club can never see another club's data. Now hardened for onboarding its first real club.</p>
+      <div class="project-stack">
+        <span>Next.js 15</span><span>React 19</span><span>Supabase</span><span>Postgres RLS</span><span>Twilio</span><span>Resend</span><span>Tailwind</span>
+      </div>
+      <ul class="highlights">
+        <li><strong>Multi-tenant Row-Level Security:</strong> every table is scoped through a <code>security definer</code> helper function (<code>current_user_club_id()</code>) so Postgres itself enforces that a club's data is invisible to every other club — not just the app layer.</li>
+        <li><strong>66 sequential SQL migrations</strong> incrementally building the schema live — reservations, events, waitlists, audit logging, notification preferences — each one reversible and independently reviewable.</li>
+        <li><strong>Hardened event-lifecycle RPCs for launch:</strong> added archived/cancelled-event guards across 9 admin and member mutation functions, backed by regression QA scripts and a written bootstrap-and-rollback runbook for onboarding the first pilot club — the unglamorous work that separates a demo from something a business can run on.</li>
+      </ul>
+    </div>
+
+    <!-- Tennis Coaching App -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Tennis Coaching App <span class="status wip">In development</span></div>
+        <div class="project-links">
+          <a href="https://github.com/tmont001/tennis-coaching-app" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">Next.js · TypeScript · Supabase (Postgres/Auth/Storage) · Zod · 20 commits</div>
+      <p class="project-problem"><strong>Problem:</strong> Coaches running a team ladder — challenges, rank swaps, lineups, practice plans — need those changes to be atomic and race-condition-free when two players resolve a challenge close together, and need a real permissions model between coaches and players.</p>
+      <p class="project-built"><strong>What I built:</strong> A team management app covering roster, ladder rankings, challenges, match results, lineups, and coach notes, with photo/video posts and reactions for team communication.</p>
+      <div class="project-stack">
+        <span>Next.js 14</span><span>React 18</span><span>Supabase</span><span>Zod</span><span>React Hook Form</span>
+      </div>
+      <ul class="highlights">
+        <li><strong>Atomic rank-swap RPC:</strong> replaced a two-step update-then-insert with a single Postgres function using <code>SELECT ... FOR UPDATE</code> row locking, so two concurrent ladder challenges can never corrupt the ranking order.</li>
+        <li><strong>Tiered Supabase Storage policies:</strong> public avatar bucket vs. a private announcement-image bucket served only via signed URLs, each with its own RLS rules.</li>
+        <li><strong>Session-refresh middleware</strong> guarding every protected route server-side, plus server-side authorization checks so client-side role gates can't be bypassed.</li>
+      </ul>
+    </div>
+
+    <!-- Ladder League -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Ladder League App <span class="status wip">Launch-ready</span></div>
+        <div class="project-links">
+          <a href="https://github.com/tmont001/Ladder-League-App-with-Supabase" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">React · Supabase (isolated Postgres schema) · 40 commits</div>
+      <p class="project-problem"><strong>Problem:</strong> Running a ladder league by hand means someone has to manually track standings, enforce challenge rules (cooldowns, rematch locks, inactivity drops), and chase people down for scores.</p>
+      <p class="project-built"><strong>What I built:</strong> A configurable ladder-league platform where players join with a shareable token (no account required), get ranked, and challenge each other to move up the ladder — supporting singles/doubles and round-robin or ladder mode. Originally shipped with a custom Express/Postgres API; I later retired that entire layer in favor of talking to Supabase directly, then re-isolated the schema as the app moved toward a real launch.</p>
+      <div class="project-stack">
+        <span>React</span><span>Supabase</span><span>PostgreSQL</span><span>Idempotent SQL migrations</span>
+      </div>
+      <ul class="highlights">
+        <li><strong>Architecture migration, not just features:</strong> deleted the standalone Express/Postgres backend and moved the client to talk to Supabase directly — a real "cut the API layer" decision made once it was clear it was adding deploy surface without adding value.</li>
+        <li><strong>Isolated, rerunnable schema migrations:</strong> all league data now lives in a dedicated <code>ladder</code> Postgres schema (separate from the shared project's <code>public</code> schema), with every migration guarded by <code>IF NOT EXISTS</code>/<code>DROP POLICY IF EXISTS</code> and a paired rollback script — safe to re-run or back out during a live pilot.</li>
+        <li><strong>Configurable movement-rules engine:</strong> ladder settings (swap / take-spot / halfway movement, cooldowns, rematch locks, inactivity windows) live as per-league config rather than hard-coded logic, so one schema supports many league formats.</li>
+      </ul>
+    </div>
+
+    <!-- Crescere -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Crescere <span class="status wip">Front-end complete</span></div>
+        <div class="project-links">
+          <a href="https://github.com/tmont001/crescere" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">React · Vite · TypeScript · Tailwind · Framer Motion · React Router · 57 commits</div>
+      <p class="project-problem"><strong>Problem:</strong> An online French/Spanish cohort-based tutoring program needed a real marketing and enrollment site — one that could take a visitor from "what is this" through a placement assessment to a paid enrollment, not just a static landing page.</p>
+      <p class="project-built"><strong>What I built:</strong> A full marketing-to-enrollment funnel — home, course catalog with per-course detail pages, pricing, a placement assessment flow, and an enrollment flow — plus the instructional content pipeline (syllabi and weekly student materials) behind it. Student dashboard is in progress.</p>
+      <div class="project-stack">
+        <span>React</span><span>Vite</span><span>TypeScript</span><span>Tailwind</span><span>Framer Motion</span><span>React Router</span>
+      </div>
+      <ul class="highlights">
+        <li><strong>End-to-end conversion funnel:</strong> ten+ routed pages carrying a visitor from discovery (home, course catalog) through a placement assessment to enrollment, not just isolated marketing pages.</li>
+        <li><strong>Scroll-triggered motion system</strong> built with Framer Motion across the marketing pages for polish without hurting load performance.</li>
+        <li><strong>Direct link between product and content:</strong> the same repo tracks the actual French/Spanish A1 syllabi and weekly student materials the platform delivers — built by someone who'd taught the material, not just coded around it.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Thomas Montanaro · <a href="mailto:thomasjmontanaro@gmail.com">thomasjmontanaro@gmail.com</a> · <a href="https://github.com/tmont001" target="_blank" rel="noopener">github.com/tmont001</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
