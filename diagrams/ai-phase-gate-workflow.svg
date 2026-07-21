@@ -1,0 +1,68 @@
+<svg width="1100" height="330" viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Segoe UI',Roboto,sans-serif">
+  <rect width="1100" height="330" fill="#0b0c0f"/>
+  <text x="40" y="40" font-size="18" font-weight="700" fill="#e7e8ea">Phase-gate workflow — how each Court Time phase actually shipped</text>
+
+  <!-- 6 steps -->
+  <g font-size="13">
+    <!-- step boxes -->
+    <g id="s1">
+      <rect x="40" y="90" width="150" height="90" rx="10" fill="#131519" stroke="#22252b" stroke-width="1.5"/>
+      <text x="115" y="125" fill="#e7e8ea" text-anchor="middle" font-weight="600">Plan</text>
+      <text x="115" y="145" fill="#9a9ea6" text-anchor="middle">phase scope written</text>
+      <text x="115" y="161" fill="#9a9ea6" text-anchor="middle">up front</text>
+    </g>
+
+    <g id="s2">
+      <rect x="220" y="90" width="150" height="90" rx="10" fill="#131519" stroke="#22252b" stroke-width="1.5"/>
+      <text x="295" y="125" fill="#e7e8ea" text-anchor="middle" font-weight="600">Agent builds</text>
+      <text x="295" y="145" fill="#9a9ea6" text-anchor="middle">code + migration +</text>
+      <text x="295" y="161" fill="#9a9ea6" text-anchor="middle">rollback script</text>
+    </g>
+
+    <g id="s3">
+      <rect x="400" y="90" width="150" height="90" rx="10" fill="#131519" stroke="#22252b" stroke-width="1.5"/>
+      <text x="475" y="125" fill="#e7e8ea" text-anchor="middle" font-weight="600">QA checklist</text>
+      <text x="475" y="145" fill="#9a9ea6" text-anchor="middle">written per phase</text>
+      <text x="475" y="161" fill="#9a9ea6" text-anchor="middle">(QA_phaseNN.md)</text>
+    </g>
+
+    <g id="s4">
+      <rect x="580" y="90" width="150" height="90" rx="10" fill="#0f1712" stroke="#7dd3a8" stroke-width="1.5"/>
+      <text x="655" y="125" fill="#7dd3a8" text-anchor="middle" font-weight="700">Human review</text>
+      <text x="655" y="145" fill="#9a9ea6" text-anchor="middle">security/RLS/auth</text>
+      <text x="655" y="161" fill="#9a9ea6" text-anchor="middle">get extra scrutiny</text>
+    </g>
+
+    <g id="s5">
+      <rect x="760" y="90" width="150" height="90" rx="10" fill="#131519" stroke="#22252b" stroke-width="1.5"/>
+      <text x="835" y="125" fill="#e7e8ea" text-anchor="middle" font-weight="600">Merge</text>
+      <text x="835" y="145" fill="#9a9ea6" text-anchor="middle">phase closed,</text>
+      <text x="835" y="161" fill="#9a9ea6" text-anchor="middle">documented</text>
+    </g>
+
+    <g id="s6">
+      <rect x="940" y="90" width="130" height="90" rx="10" fill="#131519" stroke="#22252b" stroke-width="1.5"/>
+      <text x="1005" y="125" fill="#e7e8ea" text-anchor="middle" font-weight="600">Rollback-ready</text>
+      <text x="1005" y="145" fill="#9a9ea6" text-anchor="middle">every migration</text>
+      <text x="1005" y="161" fill="#9a9ea6" text-anchor="middle">reversible on day one</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#4f9c78" stroke-width="2" marker-end="url(#arrow2)">
+    <line x1="190" y1="135" x2="216" y2="135"/>
+    <line x1="370" y1="135" x2="396" y2="135"/>
+    <line x1="550" y1="135" x2="576" y2="135"/>
+    <line x1="730" y1="135" x2="756" y2="135"/>
+    <line x1="910" y1="135" x2="936" y2="135"/>
+  </g>
+
+  <text x="40" y="235" font-size="13" fill="#7c8089">167 commits · 138 AI-co-authored (83%) · 68 migrations, all reversible · 22 named phases · 0 irreversible schema changes</text>
+  <text x="40" y="260" font-size="13" fill="#7c8089">The agent writes code fast. The gate — QA doc + human review before merge — is what makes that speed safe to ship.</text>
+
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4f9c78"/>
+    </marker>
+  </defs>
+</svg>

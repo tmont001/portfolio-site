@@ -12,19 +12,51 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0c0f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' fill='%237dd3a8' text-anchor='middle'%3ETM%3C/text%3E%3C/svg%3E"
     />
+    <link rel="canonical" href="https://tmont-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tmont-portfolio.vercel.app/" />
     <meta property="og:title" content="Thomas Montanaro — Software Engineer" />
     <meta
       property="og:description"
       content="Full-stack engineer building production web apps with Next.js, Supabase, and TypeScript. Career-changer from education."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta
+      property="og:image"
+      content="https://tmont-portfolio.vercel.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Thomas Montanaro — Software Engineer" />
     <meta
       name="twitter:description"
       content="Full-stack engineer building production web apps with Next.js, Supabase, and TypeScript."
     />
+    <meta
+      name="twitter:image"
+      content="https://tmont-portfolio.vercel.app/og-image.png"
+    />
     <meta name="theme-color" content="#0b0c0f" />
+    <meta name="color-scheme" content="dark" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Thomas Montanaro",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:thomasjmontanaro@gmail.com",
+        "url": "https://tmont-portfolio.vercel.app/",
+        "sameAs": ["https://github.com/tmont001"],
+        "knowsAbout": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Supabase",
+          "PostgreSQL",
+          "Row-Level Security"
+        ]
+      }
+    </script>
     <style>
       :root {
         --bg: #0b0c0f;
@@ -308,6 +340,243 @@
         border-color: rgba(230, 180, 90, 0.25);
       }
 
+      /* Diagrams */
+      .diagram {
+        margin: 16px 0 4px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--bg-elevated);
+      }
+      .diagram img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Screenshot gallery */
+      .gallery {
+        margin: 16px 0 4px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--bg-elevated);
+      }
+      .gallery-viewport {
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+        cursor: grab;
+      }
+      .gallery-viewport.dragging {
+        cursor: grabbing;
+      }
+      .gallery-track {
+        display: flex;
+        transition: transform 0.4s ease;
+        will-change: transform;
+      }
+      .gallery-slide {
+        flex: none;
+        height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        cursor: zoom-in;
+      }
+      .gallery-slide img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        transition: transform 0.3s ease;
+        pointer-events: none;
+        user-select: none;
+        border-radius: 4px;
+      }
+      .gallery-slide:hover img {
+        transform: scale(1.03);
+      }
+      .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: rgba(11, 12, 15, 0.55);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .gallery-nav:hover {
+        background: rgba(125, 211, 168, 0.3);
+        border-color: var(--accent);
+      }
+      .gallery-prev {
+        left: 8px;
+      }
+      .gallery-next {
+        right: 8px;
+      }
+      .gallery-caption {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text-faint);
+        padding: 8px 12px 0;
+      }
+      .gallery-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 0 10px;
+      }
+      .gallery-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        border: none;
+        padding: 0;
+        background: var(--border);
+        cursor: pointer;
+      }
+      .gallery-dot.active {
+        background: var(--accent);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(6, 7, 9, 0.92);
+        padding: 40px 20px;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox-figure {
+        max-width: min(92vw, 1100px);
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .lightbox-img {
+        max-width: 100%;
+        max-height: 78vh;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .lightbox-caption {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text-dim);
+        text-align: center;
+      }
+      .lightbox-close,
+      .lightbox-nav {
+        position: fixed;
+        background: rgba(19, 21, 25, 0.85);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+      }
+      .lightbox-close:hover,
+      .lightbox-nav:hover {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+      }
+      .lightbox-close {
+        top: 20px;
+        right: 20px;
+      }
+      .lightbox-prev {
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lightbox-next {
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      @media (max-width: 720px) {
+        .lightbox-close {
+          top: 10px;
+          right: 10px;
+        }
+        .lightbox-prev {
+          left: 8px;
+        }
+        .lightbox-next {
+          right: 8px;
+        }
+      }
+
+      /* Hover polish */
+      .project {
+        transition: background-color 0.2s ease;
+      }
+      .project:hover {
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .chip,
+      .project-stack span {
+        transition:
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+      .chip:hover,
+      .project-stack span:hover {
+        border-color: var(--accent-dim);
+        color: var(--text);
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
       footer {
         padding: 48px 0 64px;
         border-top: 1px solid var(--border);
@@ -324,6 +593,15 @@
         color: var(--accent);
       }
 
+      @media (max-width: 720px) {
+        header.hero {
+          padding: 64px 0 44px;
+        }
+        header.hero h1 {
+          font-size: 33px;
+        }
+      }
+
       @media (max-width: 600px) {
         header.hero {
           padding: 56px 0 40px;
@@ -338,6 +616,18 @@
         .project-title {
           font-size: 19px;
         }
+        .project-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .gallery-slide {
+          height: 190px;
+        }
+        .gallery-nav {
+          width: 26px;
+          height: 26px;
+          font-size: 14px;
+        }
       }
     </style>
   </head>
@@ -348,6 +638,7 @@
         <div class="links">
           <a href="#projects">Projects</a>
           <a href="#stack">Stack</a>
+          <a href="thomas-montanaro-resume.pdf" target="_blank">Resume</a>
           <a href="mailto:thomasjmontanaro@gmail.com">Contact</a>
         </div>
       </div>
@@ -382,6 +673,13 @@
           <a href="https://github.com/tmont001" target="_blank" rel="noopener"
             >github.com/tmont001</a
           >
+          <a
+            href="https://www.linkedin.com/in/thomas-j-montanaro-m-s-t/"
+            target="_blank"
+            rel="noopener"
+            >linkedin.com/in/thomas-j-montanaro-m-s-t</a
+          >
+          <a href="thomas-montanaro-resume.pdf" target="_blank">Résumé (PDF) ↓</a>
         </div>
       </div>
     </header>
@@ -417,7 +715,7 @@
           <div class="project">
             <div class="project-head">
               <div class="project-title">
-                Court Time <span class="status">Live · Pilot-ready</span>
+                Court Time <span class="status">Live · Early access</span>
               </div>
               <div class="project-links">
                 <a
@@ -436,7 +734,7 @@
             </div>
             <div class="project-meta">
               Next.js · TypeScript · Supabase (Postgres/Auth/RLS) · Twilio ·
-              Resend · 103 commits
+              Resend · 167 commits
             </div>
             <p class="project-problem">
               <strong>Problem:</strong> Tennis clubs run court bookings, events,
@@ -449,9 +747,83 @@
               where a club's members, pros, and admins share a live court
               calendar, book and cancel reservations, join events with automatic
               waitlist promotion, and get SMS/email notifications — all scoped
-              so one club can never see another club's data. Now hardened for
-              onboarding its first real club.
+              so one club can never see another club's data. What started as an
+              internal club tool has since grown a public marketing site,
+              pricing, and an early-access signup flow — I'm running it as a
+              real founding-club sales motion, not just a demo.
             </p>
+            <div class="gallery">
+              <div class="gallery-viewport">
+                <div class="gallery-track">
+                  <div
+                    class="gallery-slide"
+                    data-caption="Calendar — day view across 5 courts"
+                  >
+                    <img
+                      src="screenshots/court-time/court-time-01-calendar.png"
+                      alt="Court Time calendar view showing five courts across a day, color-coded by event type: doubles clinic, interclub league match, private lesson, court maintenance, an open social, and a USTA tournament block."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Events — upcoming, member view"
+                  >
+                    <img
+                      src="screenshots/court-time/court-time-02-events-upcoming.png"
+                      alt="Court Time upcoming events list with join buttons and roster counts for a doubles clinic, private lesson, and open social."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Events — admin management"
+                  >
+                    <img
+                      src="screenshots/court-time/court-time-03-events-manage.png"
+                      alt="Court Time admin event management view with filters, roster counts, and open/cancel actions across scheduled events."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Admin settings — operating hours & announcements"
+                  >
+                    <img
+                      src="screenshots/court-time/court-time-04-settings.png"
+                      alt="Court Time settings page for weekly operating hours, special closures, and member announcements."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Member roster management"
+                  >
+                    <img
+                      src="screenshots/court-time/court-time-05-members.png"
+                      alt="Court Time member roster showing roles, status, and per-member notes."
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="gallery-nav gallery-prev"
+                  aria-label="Previous screenshot"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  class="gallery-nav gallery-next"
+                  aria-label="Next screenshot"
+                >
+                  ›
+                </button>
+              </div>
+              <div class="gallery-caption"></div>
+              <div class="gallery-dots"></div>
+            </div>
             <div class="project-stack">
               <span>Next.js 15</span><span>React 19</span><span>Supabase</span
               ><span>Postgres RLS</span><span>Twilio</span><span>Resend</span
@@ -466,20 +838,35 @@
                 not just the app layer.
               </li>
               <li>
-                <strong>66 sequential SQL migrations</strong> incrementally
+                <strong>68 sequential SQL migrations</strong> incrementally
                 building the schema live — reservations, events, waitlists,
                 audit logging, notification preferences — each one reversible
                 and independently reviewable.
               </li>
               <li>
-                <strong>Hardened event-lifecycle RPCs for launch:</strong> added
-                archived/cancelled-event guards across 9 admin and member
-                mutation functions, backed by regression QA scripts and a
-                written bootstrap-and-rollback runbook for onboarding the first
-                pilot club — the unglamorous work that separates a demo from
-                something a business can run on.
+                <strong>Request-path performance pass:</strong> replaced
+                per-page <code>auth.getUser()</code> + profile lookups across 14
+                authenticated layouts/pages with shared
+                <code>React.cache()</code>-memoized helpers, and parallelized
+                the schedule page's data fetching into a single
+                <code>Promise.all</code> — cutting redundant round-trips instead
+                of just adding features.
+              </li>
+              <li>
+                <strong>Built with an AI coding agent under a phase-gated
+                process:</strong> every migration ships with a rollback script
+                before it's allowed to land, and every phase gets a written QA
+                pass before merge — the discipline that makes moving fast with
+                an agent safe to do on a system real clubs depend on.
               </li>
             </ul>
+            <div class="diagram">
+              <img
+                src="diagrams/court-time-rls-architecture.png"
+                alt="Diagram of Court Time's multi-tenant request path: browser to Next.js server to Supabase Postgres, where the current_user_club_id() helper function and an RLS policy filter every query so one club's rows never leave the database for another club's request."
+                loading="lazy"
+              />
+            </div>
           </div>
 
           <!-- Tennis Coaching App -->
@@ -556,7 +943,7 @@
               </div>
             </div>
             <div class="project-meta">
-              React · Supabase (isolated Postgres schema) · 40 commits
+              React · Supabase (isolated Postgres schema) · 43 commits
             </div>
             <p class="project-problem">
               <strong>Problem:</strong> Running a ladder league by hand means
@@ -571,14 +958,107 @@
               ladder — supporting singles/doubles and round-robin or ladder
               mode. Originally shipped with a custom Express/Postgres API; I
               later retired that entire layer in favor of talking to Supabase
-              directly, then re-isolated the schema as the app moved toward a
-              real launch.
+              directly. Most recently I added real organizer authentication and
+              spent a multi-migration pass closing off broken-access-control
+              gaps left over from the token-only model.
             </p>
+            <div class="gallery">
+              <div class="gallery-viewport">
+                <div class="gallery-track">
+                  <div
+                    class="gallery-slide"
+                    data-caption="Landing — create or join a league"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-01-landing.png"
+                      alt="Ladder League landing screen with options to create a new league or join an existing one with a player code."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="League setup — format & rules"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-02-setup.png"
+                      alt="Ladder League setup screen for sport, singles/doubles, scoring format, match time limit, and challenge rules."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Add players & review round 1"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-03-players.png"
+                      alt="Ladder League player roster entry with ratings and a preview of round 1 matchups seeded by rating."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Schedule — enter match scores"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-04-schedule.png"
+                      alt="Ladder League round schedule showing pending matches with enter-score and skip actions."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Stats — per-player match record"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-05-stats.png"
+                      alt="Ladder League per-player stats cards showing matches, sets, and games won and lost."
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    class="gallery-slide"
+                    data-caption="Standings — ranked leaderboard"
+                  >
+                    <img
+                      src="screenshots/ladder-league/ladder-league-06-standings.png"
+                      alt="Ladder League standings table ranking six players by rating, wins, losses, sets, and games, sorted by sets won with games won and USTA rating as tiebreakers."
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="gallery-nav gallery-prev"
+                  aria-label="Previous screenshot"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  class="gallery-nav gallery-next"
+                  aria-label="Next screenshot"
+                >
+                  ›
+                </button>
+              </div>
+              <div class="gallery-caption"></div>
+              <div class="gallery-dots"></div>
+            </div>
             <div class="project-stack">
               <span>React</span><span>Supabase</span><span>PostgreSQL</span
               ><span>Idempotent SQL migrations</span>
             </div>
             <ul class="highlights">
+              <li>
+                <strong>Closed a broken-access-control gap:</strong> the
+                original model let any browser client INSERT/UPDATE
+                organizer-controlled tables directly. I added real organizer
+                auth, moved mutations behind ownership-validated RPCs, then
+                revoked the direct-write grants in a separate, gated migration
+                — with the rollback script and a documented "known remaining
+                gap" (one INSERT path still open pending a follow-up RPC)
+                instead of a false all-clear.
+              </li>
               <li>
                 <strong>Architecture migration, not just features:</strong>
                 deleted the standalone Express/Postgres backend and moved the
@@ -588,23 +1068,21 @@
               </li>
               <li>
                 <strong>Isolated, rerunnable schema migrations:</strong> all
-                league data now lives in a dedicated
-                <code>ladder</code> Postgres schema (separate from the shared
-                project's <code>public</code> schema), with every migration
-                guarded by <code>IF NOT EXISTS</code>/<code
-                  >DROP POLICY IF EXISTS</code
-                >
-                and a paired rollback script — safe to re-run or back out during
-                a live pilot.
-              </li>
-              <li>
-                <strong>Configurable movement-rules engine:</strong> ladder
-                settings (swap / take-spot / halfway movement, cooldowns,
-                rematch locks, inactivity windows) live as per-league config
-                rather than hard-coded logic, so one schema supports many league
-                formats.
+                league data lives in a dedicated <code>ladder</code> Postgres
+                schema (separate from the shared project's
+                <code>public</code> schema), with every migration guarded by
+                <code>IF NOT EXISTS</code>/<code>DROP POLICY IF EXISTS</code>
+                and a paired rollback script — safe to re-run or back out
+                mid-pilot.
               </li>
             </ul>
+            <div class="diagram">
+              <img
+                src="diagrams/ladder-league-access-control.png"
+                alt="Before/after diagram of Ladder League's access control: before, any browser client could directly INSERT or UPDATE organizer tables; after, an authenticated organizer must go through an ownership-validated RPC, with the old direct-write grants revoked in a staged, gated migration. A documented known gap remains for match-creation inserts pending a follow-up RPC."
+                loading="lazy"
+              />
+            </div>
           </div>
 
           <!-- Crescere -->
@@ -679,8 +1157,272 @@
           <a href="https://github.com/tmont001" target="_blank" rel="noopener"
             >github.com/tmont001</a
           >
+          ·
+          <a
+            href="https://www.linkedin.com/in/thomas-j-montanaro-m-s-t/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </p>
+        <p style="margin-top: 6px; font-size: 11px">
+          Last updated July 2026
         </p>
       </div>
     </footer>
+
+    <div class="lightbox" id="lightbox">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close zoomed image"
+      >
+        &#10005;
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous screenshot"
+      >
+        &#8249;
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next"
+        id="lightboxNext"
+        aria-label="Next screenshot"
+      >
+        &#8250;
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+
+        // Scroll reveal — fades in on enter, fades back out on leave, repeats.
+        var revealTargets = document.querySelectorAll(
+          'header.hero, section.stack, .project',
+        );
+        revealTargets.forEach(function (el) {
+          el.classList.add('reveal');
+        });
+
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.classList.toggle('in-view', entry.isIntersecting);
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+          );
+          revealTargets.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add('in-view');
+          });
+        }
+
+        // Lightbox — click-to-zoom for gallery screenshots
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxCaption = document.getElementById('lightboxCaption');
+        var lightboxClose = document.getElementById('lightboxClose');
+        var lightboxPrev = document.getElementById('lightboxPrev');
+        var lightboxNext = document.getElementById('lightboxNext');
+        var lbSlides = [];
+        var lbIndex = 0;
+        var lbSync = null;
+        var lbLastFocus = null;
+
+        function showLightboxSlide() {
+          var slide = lbSlides[lbIndex];
+          var img = slide.querySelector('img');
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = slide.dataset.caption || '';
+        }
+
+        function openLightbox(slides, startIndex, syncBack) {
+          lbSlides = slides;
+          lbIndex = startIndex;
+          lbSync = syncBack || null;
+          lbLastFocus = document.activeElement;
+          showLightboxSlide();
+          lightbox.classList.add('open');
+          lightboxClose.focus();
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          document.body.style.overflow = '';
+          if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
+            lbLastFocus.focus();
+          }
+        }
+
+        function lbGoTo(i) {
+          lbIndex = (i + lbSlides.length) % lbSlides.length;
+          showLightboxSlide();
+          if (lbSync) lbSync(lbIndex);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', function () {
+          lbGoTo(lbIndex - 1);
+        });
+        lightboxNext.addEventListener('click', function () {
+          lbGoTo(lbIndex + 1);
+        });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (!lightbox.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') lbGoTo(lbIndex - 1);
+          if (e.key === 'ArrowRight') lbGoTo(lbIndex + 1);
+        });
+
+        // Screenshot galleries
+        document.querySelectorAll('.gallery').forEach(function (gallery) {
+          var viewport = gallery.querySelector('.gallery-viewport');
+          var track = gallery.querySelector('.gallery-track');
+          var slides = Array.prototype.slice.call(
+            gallery.querySelectorAll('.gallery-slide'),
+          );
+          var dotsWrap = gallery.querySelector('.gallery-dots');
+          var caption = gallery.querySelector('.gallery-caption');
+          var prevBtn = gallery.querySelector('.gallery-prev');
+          var nextBtn = gallery.querySelector('.gallery-next');
+          var index = 0;
+          var slideWidth = 0;
+
+          if (reduceMotion) {
+            track.style.transition = 'none';
+          }
+
+          var dots = slides.map(function (_, i) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'gallery-dot';
+            d.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
+            d.addEventListener('click', function () {
+              goTo(i);
+            });
+            dotsWrap.appendChild(d);
+            return d;
+          });
+
+          function layout() {
+            slideWidth = viewport.clientWidth;
+            track.style.width = slides.length * slideWidth + 'px';
+            slides.forEach(function (s) {
+              s.style.width = slideWidth + 'px';
+            });
+            update(true);
+          }
+
+          function update(skipTransition) {
+            if (skipTransition) {
+              track.style.transition = 'none';
+            }
+            track.style.transform = 'translateX(-' + index * slideWidth + 'px)';
+            if (skipTransition) {
+              // force reflow so the next transform change animates again
+              void track.offsetHeight;
+              track.style.transition = reduceMotion ? 'none' : '';
+            }
+            dots.forEach(function (d, i) {
+              d.classList.toggle('active', i === index);
+            });
+            if (caption) {
+              caption.textContent = slides[index].dataset.caption || '';
+            }
+          }
+
+          function goTo(i) {
+            index = (i + slides.length) % slides.length;
+            update(false);
+          }
+
+          prevBtn.addEventListener('click', function () {
+            goTo(index - 1);
+          });
+          nextBtn.addEventListener('click', function () {
+            goTo(index + 1);
+          });
+
+          gallery.setAttribute('tabindex', '0');
+          gallery.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') goTo(index - 1);
+            if (e.key === 'ArrowRight') goTo(index + 1);
+          });
+
+          // Unified pointer drag — works for mouse, touch, and pen.
+          var dragging = false;
+          var startX = 0;
+          var startTranslate = 0;
+
+          function currentTranslate() {
+            return -index * slideWidth;
+          }
+
+          viewport.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('.gallery-nav')) return;
+            dragging = true;
+            startX = e.clientX;
+            startTranslate = currentTranslate();
+            track.style.transition = 'none';
+            viewport.classList.add('dragging');
+            viewport.setPointerCapture(e.pointerId);
+          });
+
+          viewport.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - startX;
+            track.style.transform =
+              'translateX(' + (startTranslate + dx) + 'px)';
+          });
+
+          function endDrag(e) {
+            if (!dragging) return;
+            dragging = false;
+            viewport.classList.remove('dragging');
+            var dx = e.clientX - startX;
+            track.style.transition = reduceMotion ? 'none' : '';
+            if (Math.abs(dx) > slideWidth * 0.18) {
+              goTo(dx < 0 ? index + 1 : index - 1);
+            } else {
+              update(false);
+              if (Math.abs(dx) < 6 && !e.target.closest('.gallery-nav')) {
+                openLightbox(slides, index, goTo);
+              }
+            }
+          }
+
+          viewport.addEventListener('pointerup', endDrag);
+          viewport.addEventListener('pointercancel', endDrag);
+          viewport.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+          });
+
+          layout();
+          window.addEventListener('resize', layout);
+        });
+      })();
+    </script>
   </body>
 </html>
